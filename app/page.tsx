@@ -131,6 +131,12 @@ export default function Home() {
           <p>Go directly to the registrar to confirm and buy the domain.</p>
         </div>
       </section>
+            <footer style={styles.footer}>
+        <a href="/privacy" style={styles.footerLink}>Privacy Policy</a>
+        <a href="/terms" style={styles.footerLink}>Terms of Use</a>
+        <a href="/affiliate-disclosure" style={styles.footerLink}>Affiliate Disclosure</a>
+        <a href="/contact" style={styles.footerLink}>Contact</a>
+      </footer>
     </main>
   );
 }
@@ -275,11 +281,27 @@ const styles: Record<string, React.CSSProperties> = {
     gridTemplateColumns: "repeat(auto-fit, minmax(230px, 1fr))",
     gap: "18px",
   },
-  featureCard: {
+    featureCard: {
     background: "rgba(255, 255, 255, 0.08)",
     border: "1px solid rgba(255, 255, 255, 0.12)",
     borderRadius: "22px",
     padding: "24px",
     color: "#e5e7eb",
+  },
+  footer: {
+    maxWidth: "1000px",
+    margin: "70px auto 0",
+    paddingTop: "30px",
+    borderTop: "1px solid rgba(255, 255, 255, 0.12)",
+    display: "flex",
+    flexWrap: "wrap",
+    justifyContent: "center",
+    gap: "18px",
+    color: "#94a3b8",
+  },
+  footerLink: {
+    color: "#bfdbfe",
+    textDecoration: "none",
+    fontSize: "14px",
   },
 };
