@@ -2,9 +2,16 @@
 
 import { useState } from "react";
 
+type DomainResult = {
+  domain?: string;
+  available?: boolean;
+  affiliateUrl?: string;
+  error?: string;
+};
+
 export default function Home() {
   const [domain, setDomain] = useState("");
-  const [result, setResult] = useState(null);
+  const [result, setResult] = useState<DomainResult | null>(null);
   const [loading, setLoading] = useState(false);
 
   async function checkDomain() {
@@ -13,14 +20,19 @@ export default function Home() {
     setLoading(true);
     setResult(null);
 
-    const response = await fetch(
-      `/api/check-domain?domain=${encodeURIComponent(domain)}`
-    );
+    try {
+      const response = await fetch(
+        `/api/check-domain?domain=${encodeURIComponent(domain)}`
+      );
 
-    const data = await response.json();
+      const data: DomainResult = await response.json();
 
-    setResult(data);
-    setLoading(false);
+      setResult(data);
+    } catch {
+      setResult({ error: "Could not check domain." });
+    } finally {
+      setLoading(false);
+    }
   }
 
   return (
@@ -56,7 +68,13 @@ export default function Home() {
       </div>
 
       {result && (
-        <div style={{ marginTop: "30px", padding: "20px", border: "1px solid #ccc" }}>
+        <div
+          style={{
+            marginTop: "30px",
+            padding: "20px",
+            border: "1px solid #ccc",
+          }}
+        >
           {result.error ? (
             <p>Error: {result.error}</p>
           ) : (
@@ -67,13 +85,15 @@ export default function Home() {
                 <>
                   <p style={{ color: "green" }}>Available</p>
 
-                  <a
-                    href={result.affiliateUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    Buy domain
-                  </a>
+                  {result.affiliateUrl && (
+                    <a
+                      href={result.affiliateUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      Buy domain
+                    </a>
+                  )}
                 </>
               ) : (
                 <p style={{ color: "red" }}>Not available</p>
