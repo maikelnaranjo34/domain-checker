@@ -14,26 +14,26 @@ export default function Home() {
   const [result, setResult] = useState<DomainResult | null>(null);
   const [loading, setLoading] = useState(false);
 
-  async function checkDomain() {
-    if (!domain) return;
+ async function checkDomain() {
+  if (!domain) return;
 
-    setLoading(true);
-    setResult(null);
+  setLoading(true);
+  setResult(null);
 
-    try {
-      const response = await fetch(
-        `/api/check-domain?domain=${encodeURIComponent(domain)}`
-      );
+  try {
+    const response = await fetch(
+      `/api/check-domain?domain=${encodeURIComponent(domain)}`
+    );
 
-      const data: DomainResult = await response.json();
+    const data: DomainResult = await response.json();
 
-      setResult(data);
-    } catch {
-      setResult({ error: "Could not check domain." });
-    } finally {
-      setLoading(false);
-    }
+    setResult(data);
+  } catch {
+    setResult({ error: "Could not check domain." });
+  } finally {
+    setLoading(false);
   }
+}
 
   return (
     <main style={{ minHeight: "100vh", padding: "60px", fontFamily: "Arial" }}>
